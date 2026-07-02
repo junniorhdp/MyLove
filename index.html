@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para: Laura Daniela ❤️</title>
+    
+    <!-- Importación de tipografías elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GLOBALES Y RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #05020c;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            perspective: 1200px;
+        }
+
+        /* --- PANTALLA DE INICIO (CARTA) --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1a0b2e 0%, #05020c 100%);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease, visibility 1.5s;
+            padding: 20px;
+        }
+        .love-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(218, 50, 100, 0.1);
+            max-width: 380px;
+            width: 100%;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .love-card h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            color: #ff4d79;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 77, 121, 0.3);
+        }
+        .love-card p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #d1c7de;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        .btn-enter {
+            background: linear-gradient(45deg, #ff4d79, #b30047);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+            animation: buttonGlow 2s infinite alternate;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+        @keyframes buttonGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 77, 121, 0.4); transform: scale(1); }
+            100% { box-shadow: 0 0 25px rgba(255, 77, 121, 0.8); transform: scale(1.02); }
+        }
+
+        /* --- ESCENARIO PRINCIPAL PARALLAX --- */
+        #main-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease;
+            transform-style: preserve-3d;
+        }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        /* --- TEXTO DE DEDICATORIA --- */
+        #dedication-text {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%) translateZ(40px);
+            width: 85%;
+            max-width: 650px;
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 2.5s ease;
+        }
+        #dedication-text h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #ff4d79;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 77, 121, 0.5);
+        }
+        #dedication-text p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 300;
+            color: #eae6f0;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+        .heart-icon {
+            color: #ff4d79;
+            display: inline-block;
+            animation: pulse 1.2s infinite;
+        }
+
+        /* --- MOSAICO FLOTANTE CON GLOW Y TRANZICIONES --- */
+        .photo-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            transform-style: preserve-3d;
+        }
+        .floating-photo {
+            position: absolute;
+            width: 70px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            /* Mezcla de sombra negra y brillo rosa sutil */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 77, 121, 0.15);
+            cursor: pointer;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg) translateZ(0px);
+            opacity: 0;
+            /* Se optimizó el timing de respuesta interactiva */
+            transition: top 2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        left 2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                        box-shadow 0.4s ease,
+                        opacity 1.5s ease;
+        }
+        .floating-photo.released {
+            opacity: 1;
+            animation: floatBehavior infinite ease-in-out;
+            animation-delay: 0.5s;
+        }
+        /* NUEVO: Micro-interacción enfocada al pasar por encima o tocar */
+        .floating-photo.released:hover {
+            transform: translate(-50%, -50%) scale(1.12) rotate(0deg) translateZ(80px) !important;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 77, 121, 0.6);
+            border-color: rgba(255, 255, 255, 0.9);
+            z-index: 100;
+        }
+
+        /* --- VISOR DE CINE INTEGRADO (LIGHTBOX) --- */
+        #cinema-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 2, 10, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
+            padding: 20px;
+        }
+        #cinema-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-wrapper {
+            text-align: center;
+            max-width: 90vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .lightbox-img {
+            max-width: 85vw;
+            max-height: 60vh;
+            border-radius: 12px;
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 77, 121, 0.35);
+            transform: scale(0.6);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            object-fit: contain;
+        }
+        #cinema-lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+        .lightbox-caption {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 0.95rem;
+            color: #eae6f0;
+            margin-top: 20px;
+            max-width: 340px;
+            line-height: 1.5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s;
+        }
+        #cinema-lightbox.active .lightbox-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .lightbox-close {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .lightbox-close:hover {
+            background: rgba(255, 77, 121, 0.25);
+            border-color: #ff4d79;
+        }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (min-width: 768px) {
+            .floating-photo {
+                width: 110px;
+                height: 140px;
+                border-radius: 12px;
+                border: 2px solid rgba(255, 255, 255, 0.35);
+            }
+            .lightbox-img {
+                max-width: 420px;
+                max-height: 70vh;
+            }
+            .lightbox-caption {
+                font-size: 1.1rem;
+                max-width: 450px;
+            }
+            #dedication-text { top: 12%; }
+            #dedication-text h1 { font-size: 4.5rem; margin-bottom: 10px; }
+            #dedication-text p { font-size: 1.25rem; }
+            .love-card { max-width: 420px; padding: 45px 35px; }
+            .love-card h2 { font-size: 2.8rem; }
+        }
+
+        /* --- ANIMACIÓN FLOTANTE --- */
+        @keyframes floatBehavior {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(var(--rot-base)) translateZ(50px); }
+            50% { transform: translate(-50%, -50%) translateY(var(--float-dist)) rotate(var(--rot-max)) translateZ(50px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* --- NUEVO: NEBULOSAS CÓSMICAS DE FONDO --- */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    filter: blur(80px);
+    animation: nebulaPulse 10s ease-in-out infinite alternate;
+}
+body::before {
+    background: radial-gradient(circle, #ff4d79 0%, transparent 70%);
+    top: 20%;
+    left: 15%;
+}
+body::after {
+    background: radial-gradient(circle, #7928ca 0%, transparent 70%);
+    bottom: 20%;
+    right: 15%;
+    animation-delay: -5s;
+}
+@keyframes nebulaPulse {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.25; }
+    100% { transform: scale(1.3) translate(20px, -20px); opacity: 0.45; }
+}
+
+/* --- MODIFICADO: AJUSTE DE FLUIDEZ EN FOTOS --- */
+.floating-photo {
+    position: absolute;
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 77, 121, 0.15);
+    cursor: pointer;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    /* Se remueve 'transform' de las transiciones CSS cuando está activo el mouse, 
+       para que JavaScript maneje la inclinación a 60fps sin tirones */
+    transition: top 2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                left 2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.3s ease,
+                opacity 1.5s ease;
+    transform-style: preserve-3d;
+}
+
+/* Eliminamos el :hover anterior que chocaba con JavaScript y lo cambiamos por esta clase activa */
+.floating-photo.released {
+    opacity: 1;
+    /* Mantenemos la flotación base usando una transición limpia */
+    transition: top 2s, left 2s, opacity 1.5s, box-shadow 0.3s;
+}
+.floating-photo.hovered {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 77, 121, 0.5);
+    border-color: rgba(255, 255, 255, 0.95);
+    z-index: 100;
+}
+    </style>
+</head>
+<body>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="bg-music" src="musica/rojuu_motivo.mp3" loop></audio>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="welcome-screen">
+        <div class="love-card">
+            <div style="font-size: 2.8rem; margin-bottom: 10px; animation: pulse 1.2s infinite; display: inline-block;">🌹</div>
+            <h2>Para: Laura Daniela</h2>
+            <p>
+                Mi amor, he construido un pequeño pedacito de universo solo para nosotros. Un espacio donde se detiene el tiempo y donde cada brillo representa un momento hermoso a tu lado. Cuando estés lista para descubrirlo, toca el botón de abajo...
+            </p>
+            <button class="btn-enter" id="btn-start">Abrir mi regalo ❤️</button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="cinema-lightbox">
+        <div class="lightbox-wrapper">
+            <img src="" alt="Zoom" class="lightbox-img" id="lightbox-target-img">
+            <div class="lightbox-caption" id="lightbox-caption-text"></div>
+            <button class="lightbox-close"></button>
+        </div>
+    </div>
+
+    <!-- ESCENARIO PRINCIPAL -->
+    <div id="main-stage">
+        <canvas id="galaxy-canvas"></canvas>
+
+        <div id="dedication-text">
+            <h1>Mi preciosa</h1>
+            <p>Gracias por estos maravillosos 1 año y 9 meses a tu lado. Eres mi galaxia entera. <span class="heart-icon">❤️</span></p>
+        </div>
+
+        <!-- LAYOUT DE MARCO ÓVALO PERFECTO -->
+<div class="photo-container" id="photo-mosaic">
+
+    <img src="img/1121212.jpeg"
+        data-z="20"
+        data-text="Cada segundo a tu lado es mi momento favorito del día. ✨"
+        data-top="25%"
+        data-left="15%"
+        style="--float-dist: -12px; --rot-base: -5deg; --rot-max: 3deg; animation-duration: 5s;"
+        class="floating-photo">
+
+    <img src="img/353453.jpeg"
+        data-z="35"
+        data-text="Tu sonrisa tiene el poder de iluminar todo mi universo. 💕"
+        data-top="50%"
+        data-left="8%"
+        style="--float-dist: 10px; --rot-base: 6deg; --rot-max: -2deg; animation-duration: 6s;"
+        class="floating-photo">
+
+    <img src="img/4332.jpeg"
+        data-z="50"
+        data-text="Por más risas, más abrazos y una vida entera juntos. 🌹"
+        data-top="75%"
+        data-left="18%"
+        style="--float-dist: -15px; --rot-base: -4deg; --rot-max: 4deg; animation-duration: 5.5s;"
+        class="floating-photo">
+
+    <img src="img/43332.jpeg"
+        data-z="65"
+        data-text="Eres mi paz, mi locura sana y mi lugar seguro en el mundo. 🔐"
+        data-top="25%"
+        data-left="85%"
+        style="--float-dist: -10px; --rot-base: 5deg; --rot-max: -3deg; animation-duration: 4.8s;"
+        class="floating-photo">
+
+    <img src="img/44253.jpeg"
+        data-z="80"
+        data-text="1 año y 9 meses creando la historia más hermosa de todas. ❤️"
+        data-top="50%"
+        data-left="92%"
+        style="--float-dist: 14px; --rot-base: -6deg; --rot-max: 2deg; animation-duration: 6.2s;"
+        class="floating-photo">
+
+    <img src="img/4433.jpeg"
+        data-z="80"
+        data-text="Amo la forma en que me miras y cómo me haces sentir. 😍"
+        data-top="75%"
+        data-left="82%"
+        style="--float-dist: -12px; --rot-base: 4deg; --rot-max: -4deg; animation-duration: 5.7s;"
+        class="floating-photo">
+
+    <img src="img/45454.jpeg"
+        data-z="65"
+        data-text="Contigo el mundo es un lugar mucho más bonito. 🌸"
+        data-top="15%"
+        data-left="30%"
+        style="--float-dist: 8px; --rot-base: -3deg; --rot-max: 3deg; animation-duration: 4.5s;"
+        class="floating-photo">
+
+    <img src="img/5345435.jpeg"
+        data-z="50"
+        data-text="Eres mi compañera de aventuras hoy, mañana y siempre. 🗺️"
+        data-top="15%"
+        data-left="70%"
+        style="--float-dist: -9px; --rot-base: 3deg; --rot-max: -3deg; animation-duration: 5.2s;"
+        class="floating-photo">
+
+    <img src="img/57576.jpeg"
+        data-z="35"
+        data-text="Gracias por enseñarme lo hermoso que es amar de verdad. 💖"
+        data-top="88%"
+        data-left="35%"
+        style="--float-dist: 11px; --rot-base: -5deg; --rot-max: 2deg; animation-duration: 6.5s;"
+        class="floating-photo">
+
+    <img src="img/WhatsApp Image 2026-07-02 at 2.49.01 PM.jpeg"
+        data-z="20"
+        data-text="Le das color a mi vida incluso en los días más grises. 🌈"
+        data-top="88%"
+        data-left="65%"
+        style="--float-dist: -13px; --rot-base: 4deg; --rot-max: -2deg; animation-duration: 4.9s;"
+        class="floating-photo">
+
+</div>
+    </div>
+
+    <script>
+        const btnStart = document.getElementById('btn-start');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainStage = document.getElementById('main-stage');
+        const bgMusic = document.getElementById('bg-music');
+        const dedicationText = document.getElementById('dedication-text');
+        
+        const cinemaLightbox = document.getElementById('cinema-lightbox');
+        const lightboxTargetImg = document.getElementById('lightbox-target-img');
+        const lightboxCaptionText = document.getElementById('lightbox-caption-text');
+        const lightboxCloseBtn = document.querySelector('.lightbox-close');
+
+        let animationStarted = false;
+        let isZoomedIn = false;
+
+        // Establecer un volumen controlado desde el inicio
+        bgMusic.volume = 0.6;
+
+        // --- SISTEMA CINEMÁTICO ---
+        btnStart.addEventListener('click', () => {
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.visibility = 'hidden';
+
+            mainStage.style.opacity = '1';
+            mainStage.style.visibility = 'visible';
+
+           // --- NUEVO: FADE-IN SUAVE DE MÚSICA Y ACTIVACIÓN DEL MOTOR ---
+            animationStarted = true;
+            initCanvas();
+
+            bgMusic.volume = 0; // Empezamos en silencio absoluto
+            bgMusic.play().then(() => {
+                let fadeInterval = setInterval(() => {
+                    // Sube el volumen de a 0.05 cada 150 milisegundos
+                    if (bgMusic.volume < 0.6) {
+                        bgMusic.volume = Math.min(0.6, bgMusic.volume + 0.05);
+                    } else {
+                        clearInterval(fadeInterval); // Al llegar a 0.6, se detiene el ciclo
+                    }
+                }, 150);
+            }).catch(err => console.log("Audio interactivo activado tras interacción."));
+            
+            setTimeout(() => { transitionToHeart = true; }, 3200);
+            setTimeout(() => { dedicationText.style.opacity = '1'; }, 5500);
+
+            // EXPLOSIÓN AJUSTADA
+            setTimeout(() => {
+                const photosList = document.querySelectorAll('.floating-photo');
+                const isMobile = window.innerWidth < 767;
+
+                const mobilePositions = [
+                    { top: "28%", left: "15%" },
+                    { top: "45%", left: "8%" },
+                    { top: "65%", left: "15%" },
+                    { top: "28%", left: "85%" },
+                    { top: "45%", left: "92%" },
+                    { top: "65%", left: "85%" },
+                    { top: "85%", left: "28%" },
+                    { top: "85%", left: "72%" }
+                ];
+
+                photosList.forEach((photo, idx) => {
+                    if (isMobile) {
+                        if (idx < 8) {
+                            photo.style.top = mobilePositions[idx].top;
+                            photo.style.left = mobilePositions[idx].left;
+                        } else {
+                            photo.style.display = 'none';
+                            return;
+                        }
+                    } else {
+                        photo.style.top = photo.getAttribute('data-top');
+                        photo.style.left = photo.getAttribute('data-left');
+                    }
+
+                  const z = parseInt(photo.dataset.z || 50);
+
+photo.style.transform =
+    `translate(-50%, -50%)
+     scale(1)
+     rotate(${photo.style.getPropertyValue('--rot-base')})
+     translateZ(${z}px)`;
+
+photo.style.zIndex = z;
+                    photo.classList.add('released');
+                });
+            }, 6800);
+        });
+
+// --- SISTEMA INTERACTIVE TILT 3D Y LIGHTBOX (ACTUALIZADO CON SOPORTE TÁCTIL) ---
+const photos = document.querySelectorAll('.floating-photo');
+
+photos.forEach(photo => {
+    // Abrir el Lightbox cinematográfico al hacer clic / toque rápido
+    photo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxTargetImg.src = photo.src;
+        lightboxCaptionText.innerHTML = photo.getAttribute('data-text') || "Te amo ❤️";
+        cinemaLightbox.classList.add('active');
+        isZoomedIn = true;
+    });
+
+    // --- EFECTO TILT PARA MOUSE (ESCRITORIO) ---
+   photo.addEventListener('mousemove', (e) => {
+    if (!photo.classList.contains('released') || isZoomedIn) return;
+
+    photo.classList.add('hovered');
+
+    const rect = photo.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const xc = rect.width / 2;
+    const yc = rect.height / 2;
+
+    const angleX = (yc - y) / yc * 25;
+    const angleY = (x - xc) / xc * 25;
+
+    const z = parseInt(photo.dataset.z || 50);
+
+    photo.style.transform =
+        `translate(-50%, -50%)
+         scale(1.15)
+         rotateX(${angleX}deg)
+         rotateY(${angleY}deg)
+         translateZ(${z + 20}px)`;
+
+    photo.style.zIndex = z + 20;
+});
+
+    // --- NUEVO: EFECTO TILT PARA PANTALLAS TÁCTILES (CELULARES) ---
+    // --- EFECTO TILT PARA PANTALLAS TÁCTILES (CELULARES) ---
+photo.addEventListener('touchmove', (e) => {
+    if (!photo.classList.contains('released') || isZoomedIn) return;
+
+    // Evita el scroll mientras se interactúa con la foto
+    e.preventDefault();
+    photo.classList.add('hovered');
+
+    const rect = photo.getBoundingClientRect();
+
+    // Primer dedo sobre la pantalla
+    const touch = e.touches[0];
+    const x = touch.clientX - rect.left;
+    const y = touch.clientY - rect.top;
+
+    // Si el dedo sale de la foto, no seguimos calculando
+    if (x < 0 || x > rect.width || y < 0 || y > rect.height) return;
+
+    const xc = rect.width / 2;
+    const yc = rect.height / 2;
+
+    const angleX = (yc - y) / yc * 20;
+    const angleY = (x - xc) / xc * 20;
+
+    const z = parseInt(photo.dataset.z || 50);
+
+    photo.style.transform =
+        `translate(-50%, -50%)
+         scale(1.12)
+         rotateX(${angleX}deg)
+         rotateY(${angleY}deg)
+         translateZ(${z + 20}px)`;
+
+    photo.style.zIndex = z + 20;
+
+}, { passive: false });
+
+  // --- RESETEO DE POSICIÓN (MOUSE Y TOQUE) ---
+const resetPosition = () => {
+    photo.classList.remove('hovered');
+
+    const rotBase = photo.style.getPropertyValue('--rot-base') || '0deg';
+    const z = parseInt(photo.dataset.z || 50);
+
+    photo.style.transform =
+        `translate(-50%, -50%)
+         scale(1)
+         rotate(${rotBase})
+         translateZ(${z}px)`;
+
+    photo.style.zIndex = z;
+};
+
+photo.addEventListener('mouseleave', resetPosition);
+photo.addEventListener('touchend', resetPosition);
+});
+
+// FUNCIONES PARA CERRAR EL VISOR
+function closeCinemaView() {
+    cinemaLightbox.classList.remove('active');
+    isZoomedIn = false;
+}
+lightboxCloseBtn.addEventListener('click', closeCinemaView);
+cinemaLightbox.addEventListener('click', closeCinemaView);
+
+        // --- PARALLAX ENGINE 3D ---
+        let targetRotateX = 0, targetRotateY = 0, currentRotateX = 0, currentRotateY = 0;
+        window.addEventListener('mousemove', (e) => {
+            if (isZoomedIn) return;
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            targetRotateX = y * -15;
+            targetRotateY = x * 15;
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (isZoomedIn) return;
+            if(e.touches.length > 0) {
+                const x = (e.touches[0].clientX / window.innerWidth) - 0.5;
+                const y = (e.touches[0].clientY / window.innerHeight) - 0.5;
+                targetRotateX = y * -10;
+                targetRotateY = x * 10;
+            }
+        });
+        window.addEventListener('touchend', () => { targetRotateX = 0; targetRotateY = 0; });
+
+        // --- MOTOR CANVAS ---
+        const canvas = document.getElementById('galaxy-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let heartParticles = [], backgroundStars = [], shootingStars = [], interactiveSparks = [];
+        const maxHeartParticles = 400, maxBackgroundStars = 150;
+        let transitionToHeart = false, heartPoints = [], heartbeatScale = 1, heartbeatDirection = 1;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            calculateHeartPath();
+            initBackgroundStars();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function calculateHeartPath() {
+            heartPoints = [];
+            const isMobile = window.innerWidth < 768;
+            let sizeScale = isMobile ? (window.innerWidth < 480 ? 7.5 : 10) : 16;
+            const centerYAdjustment = isMobile ? 0.58 : 0.55;
+
+            for (let t = 0; t < Math.PI * 2; t += 0.05) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                heartPoints.push({
+                    x: x * sizeScale + (canvas.width / 2),
+                    y: y * sizeScale + (canvas.height * centerYAdjustment)
+                });
+            }
+        }
+
+        function initBackgroundStars() {
+            backgroundStars = [];
+            for (let i = 0; i < maxBackgroundStars; i++) {
+                backgroundStars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5 + 0.2,
+                    opacity: Math.random() * 0.7 + 0.3,
+                    twinkleSpeed: Math.random() * 0.03 + 0.01,
+                    phase: Math.random() * Math.PI
+                });
+            }
+        }
+
+        function launchShootingStar() {
+            if (!animationStarted || isZoomedIn) return;
+            shootingStars.push({
+                x: Math.random() * canvas.width * 0.6,
+                y: Math.random() * canvas.height * 0.3,
+                length: Math.random() * 80 + 40,
+                speed: Math.random() * 10 + 7,
+                angle: Math.PI / 4,
+                opacity: 1
+            });
+            setTimeout(launchShootingStar, Math.random() * 5000 + 6000);
+        }
+
+        function createSparks(x, y) {
+            if (!animationStarted || isZoomedIn) return;
+            for(let i=0; i<2; i++) {
+                interactiveSparks.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2,
+                    size: Math.random() * 2 + 1, alpha: 1,
+                    color: Math.random() > 0.5 ? '#ff4d79' : '#ffffff'
+                });
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => { createSparks(e.clientX, e.clientY); });
+        window.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) createSparks(e.touches[0].clientX, e.touches[0].clientY);
+        });
+
+        class Particle {
+            constructor() {
+                this.angle = Math.random() * Math.PI * 2;
+                this.radius = Math.random() * Math.max(canvas.width, canvas.height) * 0.4 + 10;
+                this.speed = (Math.random() * 0.012) + 0.005;
+                this.radialSpeed = (Math.random() * 0.2) + 0.1;
+                this.size = Math.random() * 2 + 0.5;
+                const colors = ['#ff4d79', '#ff80a0', '#b30047', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.5;
+                this.assignedIndex = null;
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+            }
+            update() {
+                if (!transitionToHeart) {
+                    this.angle += this.speed;
+                    this.radius -= this.radialSpeed;
+                    if (this.radius <= 5) this.radius = Math.max(canvas.width, canvas.height) * 0.4;
+                    this.x = (canvas.width / 2) + Math.cos(this.angle) * this.radius;
+                    this.y = (canvas.height / 2) + Math.sin(this.angle) * this.radius;
+                } else {
+                    if (this.assignedIndex === null && heartPoints.length > 0) {
+                        this.assignedIndex = Math.floor(Math.random() * heartPoints.length);
+                    }
+                    if (heartPoints[this.assignedIndex]) {
+                        const isMobile = window.innerWidth < 768;
+                        const centerX = canvas.width / 2;
+                        const centerY = canvas.height * (isMobile ? 0.58 : 0.55);
+                        const targetX = centerX + (heartPoints[this.assignedIndex].x - centerX) * heartbeatScale;
+                        const targetY = centerY + (heartPoints[this.assignedIndex].y - centerY) * heartbeatScale;
+                        this.x += (targetX - this.x) * 0.04;
+                        this.y += (targetY - this.y) * 0.04;
+                    }
+                    this.opacity = Math.sin(Date.now() * 0.005 + this.x) * 0.3 + 0.7;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initCanvas() {
+            resizeCanvas();
+            heartParticles = [];
+            for (let i = 0; i < maxHeartParticles; i++) {
+                heartParticles.push(new Particle());
+            }
+            setTimeout(launchShootingStar, 4000);
+            animate();
+        }
+
+        function animate() {
+            if (!animationStarted) return;
+            requestAnimationFrame(animate);
+            
+            currentRotateX += (targetRotateX - currentRotateX) * 0.08;
+            currentRotateY += (targetRotateY - currentRotateY) * 0.08;
+            mainStage.style.transform = `rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg)`;
+
+            ctx.fillStyle = 'rgba(5, 2, 12, 0.18)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            backgroundStars.forEach(star => {
+                star.phase += star.twinkleSpeed;
+                let currentOpacity = Math.max(0.1, Math.min(1, star.opacity + Math.sin(star.phase) * 0.2));
+                ctx.save();
+                ctx.globalAlpha = currentOpacity;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.restore();
+            });
+
+            for(let i = interactiveSparks.length - 1; i >= 0; i--) {
+                let sp = interactiveSparks[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.alpha -= 0.025;
+                if(sp.alpha <= 0) {
+                    interactiveSparks.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = sp.alpha;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                ctx.fillStyle = sp.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                let s = shootingStars[i];
+                s.x += Math.cos(s.angle) * s.speed;
+                s.y += Math.sin(s.angle) * s.speed;
+                s.opacity -= 0.02;
+                if (s.opacity <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = s.opacity;
+                let grad = ctx.createLinearGradient(s.x, s.y, s.x - Math.cos(s.angle)*s.length, s.y - Math.sin(s.angle)*s.length);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(1, 'rgba(255, 77, 121, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - Math.cos(s.angle)*s.length, s.y - Math.sin(s.angle)*s.length);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            if (transitionToHeart) {
+                heartbeatScale += 0.003 * heartbeatDirection;
+                if (heartbeatScale > 1.04 || heartbeatScale < 0.96) heartbeatDirection *= -1;
+            }
+
+            heartParticles.forEach(p => { p.update(); p.draw(); });
+        }
+    </script>
+</body>
+</html>
